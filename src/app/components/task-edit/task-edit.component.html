@@ -1,1 +1,20 @@
-<p>task-edit works!</p>
+<div *ngIf="task" class="mt-3">
+
+  <input class="form-control mb-2" [(ngModel)]="task.title">
+  <textarea class="form-control mb-2" [(ngModel)]="task.description"></textarea>
+
+  <select class="form-select mb-2" [(ngModel)]="task.status">
+    <option>Pending</option>
+    <option>In Progress</option>
+    <option>Completed</option>
+  </select>
+
+  <select class="form-select mb-2" [(ngModel)]="task.priority">
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+  </select>
+
+  <button class="btn btn-primary" (click)="updateTask()">Save</button>
+
+</div>
