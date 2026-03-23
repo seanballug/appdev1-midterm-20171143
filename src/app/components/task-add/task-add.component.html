@@ -1,39 +1,50 @@
-<div class="container mt-3">
-  <h2>Add Task</h2>
+<div class="container mt-4">
 
-  <form (ngSubmit)="addTask()">
+  <div class="card shadow border-0">
+    <div class="card-body">
 
-    <input class="form-control mb-2"
-      placeholder="Title"
-      [(ngModel)]="task.title"
-      name="title">
+      <h3 class="mb-3">Create New Task</h3>
 
-    <textarea class="form-control mb-2"
-      placeholder="Description"
-      [(ngModel)]="task.description"
-      name="description"></textarea>
+      <form (ngSubmit)="addTask()">
 
-    <input type="date" class="form-control mb-2"
-      [(ngModel)]="task.dueDate"
-      name="dueDate">
+        <input class="form-control mb-3"
+          placeholder="Task Title"
+          [(ngModel)]="task.title"
+          name="title">
 
-    <select class="form-select mb-2"
-      [(ngModel)]="task.status"
-      name="status">
-      <option>Pending</option>
-      <option>In Progress</option>
-      <option>Completed</option>
-    </select>
+        <textarea class="form-control mb-3"
+          placeholder="Description"
+          [(ngModel)]="task.description"
+          name="description"></textarea>
 
-    <select class="form-select mb-2"
-      [(ngModel)]="task.priority"
-      name="priority">
-      <option>Low</option>
-      <option>Medium</option>
-      <option>High</option>
-    </select>
+        <input type="date" class="form-control mb-3"
+          [(ngModel)]="task.dueDate"
+          name="dueDate">
 
-    <button class="btn btn-success">Add Task</button>
+        <select class="form-select mb-3"
+          [(ngModel)]="task.status"
+          name="status">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+        </select>
 
-  </form>
+        <select class="form-select mb-3"
+          [(ngModel)]="task.priority"
+          name="priority">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+
+        <button class="btn w-100 text-white"
+          style="background: linear-gradient(45deg,#0041C2, #82CAFF);">
+          Save Task
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
 </div>
