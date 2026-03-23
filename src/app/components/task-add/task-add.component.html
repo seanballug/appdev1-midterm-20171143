@@ -1,1 +1,39 @@
-<p>task-add works!</p>
+<div class="container mt-3">
+  <h2>Add Task</h2>
+
+  <form (ngSubmit)="addTask()">
+
+    <input class="form-control mb-2"
+      placeholder="Title"
+      [(ngModel)]="task.title"
+      name="title">
+
+    <textarea class="form-control mb-2"
+      placeholder="Description"
+      [(ngModel)]="task.description"
+      name="description"></textarea>
+
+    <input type="date" class="form-control mb-2"
+      [(ngModel)]="task.dueDate"
+      name="dueDate">
+
+    <select class="form-select mb-2"
+      [(ngModel)]="task.status"
+      name="status">
+      <option>Pending</option>
+      <option>In Progress</option>
+      <option>Completed</option>
+    </select>
+
+    <select class="form-select mb-2"
+      [(ngModel)]="task.priority"
+      name="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <button class="btn btn-success">Add Task</button>
+
+  </form>
+</div>

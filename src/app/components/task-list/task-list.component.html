@@ -1,1 +1,39 @@
-<p>task-list works!</p>
+<div class="container mt-3">
+  <h2>Task List</h2>
+
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{task.title}}</td>
+
+        <td>
+          <span class="badge bg-primary">{{task.status}}</span>
+        </td>
+
+        <td>
+          <span class="badge bg-warning text-dark">{{task.priority}}</span>
+        </td>
+
+        <td>
+          <button class="btn btn-info btn-sm me-1"
+            [routerLink]="['/tasks', task.id]">View</button>
+
+          <button class="btn btn-danger btn-sm me-1"
+            (click)="deleteTask(task.id)">Delete</button>
+
+          <button class="btn btn-secondary btn-sm"
+            (click)="toggleStatus(task.id)">Toggle</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
