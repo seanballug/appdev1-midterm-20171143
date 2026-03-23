@@ -10,4 +10,22 @@ import { Task } from '../../models/task.model';
   imports: [CommonModule, RouterModule],
   templateUrl: './task-list.component.html'
 })
-export class TaskListComponent {}
+export class TaskListComponent {
+
+  tasks: Task[] = [];
+
+  constructor(private taskService: TaskService) {
+    this.tasks = this.taskService.getTasks();
+  }
+
+  deleteTask(id: number) {
+    if (confirm('Delete this task?')) {
+      this.taskService.deleteTask(id);
+      this.tasks = this.taskService.getTasks();
+    }
+  }
+
+  toggleStatus(id: number) {
+    this.taskService.toggleStatus(id);
+  }
+}
